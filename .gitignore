@@ -1,0 +1,11 @@
+# LaTeX / Pandoc Build-Artefakte
+*.aux
+*.log
+*.toc
+*.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# macOS
+.DS_Store

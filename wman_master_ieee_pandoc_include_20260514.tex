@@ -1,0 +1,15 @@
+% Ergänzungen für Pandoc → IEEEtran (von wman_master_md_to_ieee_latex_pdf_20260514.sh eingebunden)
+% >26 longtables: alphalph verhindert "Counter too large" bei \theLT@tables (ältere longtable-Workarounds)
+\usepackage{alphalph}
+\makeatletter
+\renewcommand{\theLT@tables}{\alphalph{\value{LT@tables}}}
+% IEEEtran: \Alph{subsection} / \alph{paragraph} — bei >26 Einträgen je Ebene: LaTeX Error "Counter too large"
+\def\thesubsection{\mbox{\thesection-\arabic{subsection}}}
+\def\thesubsectiondis{\arabic{subsection}.}
+\def\thesubsubsection{\mbox{\thesection-\arabic{subsection}}.\arabic{subsubsection}}
+\def\thesubsubsectiondis{\arabic{subsubsection})}
+\def\theparagraph{\mbox{\thesection-\arabic{subsection}}.\arabic{subsubsection}.\arabic{paragraph}}
+\def\theparagraphdis{\arabic{paragraph})}
+\makeatother
+\usepackage{siunitx}
+\sisetup{locale=DE}
